@@ -1,0 +1,173 @@
+<h1> Cheat Sheat</h1>
+<p><a href="/home/tyree/Cheat sheets(DO NOT MOVE!!!)/sheets.html" >back to main page</p></a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design CSS Cheat Sheet</title>
+</head>
+<body>
+
+  <div>
+    <h1>Responsive Design CSS Cheat Sheet</h1>
+    <h2>Ensure Page Displays Similarly on Both Desktop and Mobile Devices</h2>
+
+    <div>
+      <h3>1. Viewport Meta Tag</h3>
+      <p>The viewport meta tag is essential for controlling how the page scales on mobile devices. It ensures that the page is displayed properly, without zooming in or out when viewed on a mobile device.</p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+      <p>This is how it works:</p>
+      <ul>
+        <li><strong>width=device-width</strong>: Sets the width of the viewport to match the device’s width. This ensures the layout is displayed as expected on devices of all sizes (no horizontal scrollbars).</li>
+        <li><strong>initial-scale=1.0</strong>: Defines the initial zoom level when the page is loaded. A value of `1.0` means the page will not be zoomed in or out at first.</li>
+      </ul>
+      <p>It’s important to place this meta tag within the <code>&lt;head&gt;</code> section of your HTML document.</p>
+    </div>
+
+    <div>
+      <h3>2. Using CSS Media Queries for Responsive Design</h3>
+      <p>Media queries allow you to apply different styles based on the device’s screen size or resolution. Here’s how to use them:</p>
+      <pre><code>@media screen and (max-width: 768px) {
+  /* Styles for devices with screen width <= 768px (tablets, mobile) */
+  body {
+    background-color: lightblue;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}</code></pre>
+      <p>Explanation:</p>
+      <ul>
+        <li><strong>@media screen and (max-width: 768px)</strong>: This applies the styles inside the curly braces when the device’s screen width is 768px or less (e.g., tablets or mobile phones).</li>
+        <li><strong>body</strong>: Changes the background color on smaller screens.</li>
+        <li><strong>h1</strong>: Reduces the font size for headings on smaller devices.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>3. Fluid Layout with Percentages and Viewport Units</h3>
+      <p>Instead of using fixed pixel values, use relative units like percentages, `vw` (viewport width), and `vh` (viewport height) for a fluid layout:</p>
+      <pre><code>div {
+  width: 100%;  /* Full width of the parent container */
+  height: 50vh; /* 50% of the viewport height */
+}</code></pre>
+      <p>This ensures that the content scales proportionally based on the viewport's dimensions.</p>
+    </div>
+
+    <div>
+      <h3>4. Flexbox Layout</h3>
+      <p>Use Flexbox for flexible and responsive layouts. Flexbox makes it easy to align elements on the page.</p>
+      <pre><code>/* Flex container */
+.container {
+  display: flex;
+  flex-wrap: wrap; /* Items wrap to next line when there's not enough space */
+  justify-content: space-between; /* Distributes space evenly between items */
+}
+
+/* Flex items */
+.item {
+  flex: 1 1 300px; /* Items can grow, shrink, and will have a base width of 300px */
+  margin: 10px;
+}</code></pre>
+      <p>This ensures that items inside a flex container adjust their width depending on the available space.</p>
+    </div>
+
+    <div>
+      <h3>5. Fluid Typography (Responsive Font Size)</h3>
+      <p>Adjust font sizes based on the viewport width using `vw` (viewport width) or CSS clamp function:</p>
+      <pre><code>h1 {
+  font-size: 6vw;  /* Font size is 6% of the viewport width */
+}
+
+p {
+  font-size: clamp(1rem, 2vw, 2rem);  /* Font size will scale between 1rem and 2rem based on viewport width */
+}</code></pre>
+      <p>Explanation:</p>
+      <ul>
+        <li><strong>6vw</strong>: Sets the font size to be 6% of the viewport width.</li>
+        <li><strong>clamp(min, preferred, max)</strong>: Allows the font size to scale between a minimum size and a maximum size based on the viewport's width.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>6. Example: Full Responsive Layout</h3>
+      <p>Here's an example of a full responsive layout using the techniques described above:</p>
+      <pre><code>/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #fff;
+}
+
+/* Flex Container */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.item {
+  flex: 1 1 300px;
+  padding: 20px;
+  background-color: lightgray;
+  margin: 10px;
+}
+
+h1 {
+  font-size: 6vw;
+}
+
+@media screen and (max-width: 768px) {
+  /* Adjust layout for smaller screens */
+  .container {
+    flex-direction: column;  /* Stack items vertically on smaller screens */
+  }
+  h1 {
+    font-size: 4vw;
+  }
+}</code></pre>
+      <p>In this example:</p>
+      <ul>
+        <li>The layout is flexible and adjusts based on the viewport size.</li>
+        <li>On larger screens, items are laid out horizontally. On smaller screens, they stack vertically.</li>
+        <li>The heading font size adjusts based on the screen width.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>7. Specify Background Color and Add an Image from a URL</h3>
+      <p>To change the background color and add an image to the background using CSS:</p>
+      <pre><code>/* To specify a background color */
+body {
+  background-color: lightgray;  /* Sets the background color of the body */
+}
+
+/* To add a background image from a URL */
+body {
+  background-image: url('https://www.example.com/your-image.jpg');  /* Add the image URL */
+  background-size: cover;  /* Makes the image cover the entire background */
+  background-position: center;  /* Centers the image */
+  background-repeat: no-repeat;  /* Prevents the image from repeating */
+}</code></pre>
+      <p>Explanation:</p>
+      <ul>
+        <li><strong>background-color</strong>: Sets the background color of the element (e.g., the <code>&lt;body&gt;</code> or a specific <code>&lt;div&gt;</code>).</li>
+        <li><strong>background-image</strong>: Sets an image as the background using a URL.</li>
+        <li><strong>background-size: cover;</strong>: Ensures the background image covers the entire container.</li>
+        <li><strong>background-position: center;</strong>: Centers the image within the element.</li>
+        <li><strong>background-repeat: no-repeat;</strong>: Prevents the image from repeating if it's smaller than the container.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>
+

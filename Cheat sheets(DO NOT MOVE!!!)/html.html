@@ -1,0 +1,144 @@
+<p><a href="/home/tyree/Cheat sheets(DO NOT MOVE!!!)/sheets.html" >back to main page</p></a>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeCodeCamp - Cat Photo App HTML Cheat Sheet</title>
+</head>
+<body>
+
+  <div>
+    <h1>FreeCodeCamp HTML Cheat Sheet</h1>
+    <h2>Learn HTML by Building a Cat Photo App</h2>
+
+    <div>
+      <h3>1. Structure of an HTML Document</h3>
+      <p>Every HTML document follows a basic structure:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Cat Photo App&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Content goes here --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Use the <code>&lt;head&gt;</code> section for metadata and <code>&lt;body&gt;</code> for content.</p>
+    </div>
+
+    <div>
+      <h3>2. Adding an Image</h3>
+      <p>To add an image of a cat, use the <code>&lt;img&gt;</code> tag with the <code>src</code> attribute:</p>
+      <pre><code>&lt;img src="cat.jpg" alt="A cute cat"&gt;</code></pre>
+      <p>The <code>alt</code> attribute provides an image description for accessibility.</p>
+    </div>
+
+    <div>
+      <h3>3. Hyperlinks</h3>
+      <p>To link to other pages or resources, use the <code>&lt;a&gt;</code> (anchor) tag:</p>
+      <pre><code>&lt;a href="https://www.example.com"&gt;Visit this link&lt;/a&gt;</code></pre>
+      <p>The <code>href</code> attribute specifies the URL of the link.</p>
+    </div>
+
+    <div>
+      <h3>4. Lists</h3>
+      <p>There are two types of lists:</p>
+      <ul>
+        <li><strong>Ordered List:</strong> For numbered items.</li>
+        <li><strong>Unordered List:</strong> For bulleted items.</li>
+      </ul>
+      <h4>Ordered List:</h4>
+      <pre><code>&lt;ol&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      <h4>Unordered List:</h4>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;Item one&lt;/li&gt;
+  &lt;li&gt;Item two&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </div>
+
+    <div>
+      <h3>5. Forms</h3>
+      <p>Forms are used to collect input from users. Example of a basic form:</p>
+      <pre><code>&lt;form action="/submit" method="POST"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</code></pre>
+      <p>The <code>action</code> attribute specifies where the form data should be sent, and the <code>method</code> defines how it’s sent (e.g., POST or GET).</p>
+    </div>
+
+    <div>
+      <h3>6. Semantic Elements</h3>
+      <p>Semantic HTML elements help describe the meaning of the content. For example:</p>
+      <ul>
+        <li><code>&lt;header&gt;</code>: Contains introductory content.</li>
+        <li><code>&lt;footer&gt;</code>: Defines the footer of a page.</li>
+        <li><code>&lt;article&gt;</code>: Represents independent content.</li>
+      </ul>
+      <p>Using these elements improves accessibility and SEO.</p>
+    </div>
+
+    <div>
+      <h3>7. Inline Elements</h3>
+      <p>Inline elements are used for styling or modifying parts of a text within block-level elements:</p>
+      <ul>
+        <li><code>&lt;em&gt;</code> (emphasis): Used to emphasize a word or phrase. Typically renders as italic text.</li>
+        <li><code>&lt;strong&gt;</code> (strong emphasis): Used to give strong emphasis. Typically renders as bold text.</li>
+        <li><code>&lt;span&gt;</code>: A generic inline container, typically used for styling.</li>
+        <li><code>&lt;br&gt;</code> (break): Inserts a line break without starting a new block element.</li>
+        <li><code>&lt;q&gt;</code>: Used for short inline quotations.</li>
+      </ul>
+      <h4>Examples:</h4>
+      <pre><code>&lt;p&gt;This is a &lt;em&gt;very important&lt;/em&gt; message.&lt;/p&gt;
+&lt;p&gt;This is &lt;strong&gt;really strong&lt;/strong&gt; text.&lt;/p&gt;</code></pre>
+    </div>
+
+    <div>
+      <h3>8. Styling (Inline & External CSS)</h3>
+      <p>To style HTML elements, you can either use inline CSS or link to an external stylesheet:</p>
+      <pre><code>&lt;style&gt;
+  body {
+    background-color: #f0f0f0;
+  }
+  h1 {
+    color: #333;
+  }
+&lt;/style&gt;</code></pre>
+      <p>Alternatively, link an external CSS file like this:</p>
+      <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+    </div>
+
+    <div>
+      <h3>9. Div and Span</h3>
+      <p>The <code>&lt;div&gt;</code> tag is used to group content, while <code>&lt;span&gt;</code> is for grouping inline content:</p>
+      <pre><code>&lt;div class="container"&gt;
+  &lt;span&gt;Text inside a span&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      <p><code>&lt;div&gt;</code> is block-level, and <code>&lt;span&gt;</code> is inline.</p>
+    </div>
+
+    <div>
+      <h3>10. Practice Project: Cat Photo App</h3>
+      <p>In the final project, you create a simple app displaying cat photos with a heading, image, link, and form. Here’s a simplified version:</p>
+      <pre><code>&lt;h1&gt;Cat Photos&lt;/h1&gt;
+&lt;img src="cat.jpg" alt="A cute cat"&gt;
+&lt;a href="https://www.catlovers.com"&gt;Visit Cat Lovers&lt;/a&gt;
+&lt;form&gt;
+  &lt;input type="text" placeholder="Your name"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
